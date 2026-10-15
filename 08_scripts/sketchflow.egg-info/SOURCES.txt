@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+08_scripts/sketchflow/__init__.py
+08_scripts/sketchflow/encoders.py
+08_scripts/sketchflow/metrics.py
+08_scripts/sketchflow/model.py
+08_scripts/sketchflow/paths.py
+08_scripts/sketchflow/pipeline.py
+08_scripts/sketchflow/preprocess.py
+08_scripts/sketchflow/sketch.py
+08_scripts/sketchflow.egg-info/PKG-INFO
+08_scripts/sketchflow.egg-info/SOURCES.txt
+08_scripts/sketchflow.egg-info/dependency_links.txt
+08_scripts/sketchflow.egg-info/requires.txt
+08_scripts/sketchflow.egg-info/top_level.txt
+tests/test_core.py

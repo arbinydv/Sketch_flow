@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: sketchflow
+Version: 0.1.0
+Summary: SketchFlow: image style transfer with flow matching and sketch extraction (Master's thesis, LUT)
+Requires-Python: >=3.10
+Requires-Dist: torch>=2.2
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: pillow
+Requires-Dist: matplotlib
+Requires-Dist: opencv-python-headless
+Requires-Dist: diffusers>=0.27
+Requires-Dist: transformers>=4.40
+Requires-Dist: tqdm
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: jupyter; extra == "dev"
+Requires-Dist: ipykernel; extra == "dev"

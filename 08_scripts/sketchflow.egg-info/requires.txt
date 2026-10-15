@@ -1,0 +1,14 @@
+torch>=2.2
+numpy
+pandas
+pillow
+matplotlib
+opencv-python-headless
+diffusers>=0.27
+transformers>=4.40
+tqdm
+
+[dev]
+pytest
+jupyter
+ipykernel

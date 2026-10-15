@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sketchflow"
+version = "0.1.0"
+description = "SketchFlow: image style transfer with flow matching and sketch extraction (Master's thesis, LUT)"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.2",
+    "numpy",
+    "pandas",
+    "pillow",
+    "matplotlib",
+    "opencv-python-headless",
+    "diffusers>=0.27",
+    "transformers>=4.40",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["08_scripts"]
+include = ["sketchflow*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

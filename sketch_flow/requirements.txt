@@ -1,0 +1,13 @@
+# Local environment (PyCharm). On CSC use the python-pytorch module instead of installing these.
+torch>=2.2
+numpy
+pandas
+pillow
+matplotlib
+opencv-python-headless
+diffusers>=0.27
+transformers>=4.40
+tqdm
+pytest
+jupyter
+ipykernel

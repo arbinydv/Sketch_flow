@@ -13,7 +13,7 @@ from sketchflow import paths  # noqa: E402
 from sketchflow.encoders import make_prompt, split_prompt  # noqa: E402
 from sketchflow.preprocess import centre_crop_resize, is_usable  # noqa: E402
 from sketchflow.sketch import ink_ratio, preprocess_basic, preprocess_detail  # noqa: E402
-from train_sketchflow import SketchFlowDiT, sample_euler  # noqa: E402
+from train_stage1 import SketchFlowDiT, sample_euler  # noqa: E402
 
 
 def test_paths_resolve():

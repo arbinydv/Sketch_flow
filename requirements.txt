@@ -1,5 +1,6 @@
-# Local environment (PyCharm). On CSC use the python-pytorch module instead of installing these.
+# Local environment (PyCharm / laptop). On CSC Roihu use the python-pytorch module instead.
 torch>=2.2
+torchvision
 numpy
 pandas
 pillow
@@ -7,7 +8,14 @@ matplotlib
 opencv-python-headless
 diffusers>=0.27
 transformers>=4.40
+huggingface_hub
 tqdm
+# evaluation (five metrics, t-SNE)
+scipy
+scikit-learn
+lpips
+torchmetrics
+# development
 pytest
 jupyter
 ipykernel

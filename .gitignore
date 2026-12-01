@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local data, checkpoints and results (never in git)
+local_scratch/
+data/
+experiments/
+results/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+*.tar
+*.zip
+
+# Third-party code fetched by the setup scripts
+01_sketch_extraction/aniLines_sketch/AniLines-Anime-Lineart-Extractor/
+07_experiments/ablation_studies/external_models/
+
+# Slurm / logs
+*.out
+*.err
+logs/
+
+# Environment
+.env

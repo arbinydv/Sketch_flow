@@ -2,12 +2,12 @@
 
 Notebook use:
     from sketchflow.pipeline import SketchFlowPipeline
-    pipe = SketchFlowPipeline("main_b2_noise")
+    pipe = SketchFlowPipeline(checkpoint="sketchflow_v2_final_ema.pt")
     item = pipe.prepare(["photo.jpg"])[0]                       # preprocessing + sketches + latents
     images = pipe.stylize(item, ["a painting by Claude Monet, Impressionism"], gamma=1.0, seed=0)
 
 Command line (one image, several artists → one PNG grid):
-    python /projappl/project_2009907/sketch_flow/08_scripts/sketchflow/pipeline.py \
+    python 08_scripts/sketchflow/pipeline.py --checkpoint sketchflow_v2_final_ema.pt \
         --image photo.jpg --prompt "a painting by Claude Monet, Impressionism" \
         --prompt "a painting by Rembrandt, Baroque" --out result.png
 """
@@ -56,7 +56,7 @@ class SketchFlowPipeline:
     """Shared preprocessing + a trained model. Components load lazily, so data preparation
     (``model=False``) never needs a checkpoint and inference on stored inputs never loads AniLines."""
 
-    def __init__(self, run_name: Optional[str] = "main_b2_noise", checkpoint: str = "ema_0100000.pt",
+    def __init__(self, run_name: Optional[str] = "sketchflow_v2", checkpoint: str = "ema_0003000.pt",
                  device: Optional[torch.device] = None, model: bool = True):
         self.device = device or default_device()
         self._sketcher = self._vae = None
@@ -65,7 +65,7 @@ class SketchFlowPipeline:
         self.training_prompts: List[str] = list(cache["prompts"]) if cache else []
         self.prompts = PromptEncoder(self.device, cache)
         self.model = self.info = None
-        if model and run_name:
+        if model and (run_name or Path(checkpoint).expanduser().is_file()):
             from .model import load_run
             self.model, self.info = load_run(run_name, self.device, checkpoint)
 
@@ -162,8 +162,8 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Stylise one image with a trained SketchFlow run")
     parser.add_argument("--image", required=True, type=Path)
     parser.add_argument("--prompt", action="append", required=True, help="repeat for several artists")
-    parser.add_argument("--run", default="main_b2_noise")
-    parser.add_argument("--checkpoint", default="ema_0100000.pt")
+    parser.add_argument("--run", default="sketchflow_v2")
+    parser.add_argument("--checkpoint", default="ema_0003000.pt")
     parser.add_argument("--gamma", type=float, default=1.0)
     parser.add_argument("--nfe", type=int, default=25)
     parser.add_argument("--seed", type=int, default=0)

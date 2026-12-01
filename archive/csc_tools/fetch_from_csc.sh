@@ -8,7 +8,7 @@
 # Needs ssh access to Roihu (ssh key set up for your CSC user).
 set -euo pipefail
 
-CSC_USER="${CSC_USER:-arbindya}"
+CSC_USER="${CSC_USER:?set CSC_USER to your CSC username}"
 CSC_HOST="${CSC_HOST:-roihu-cpu.csc.fi}"
 CSC_SCRATCH="/scratch/project_2009907/sketch_flow"
 CSC_PROJAPPL="/projappl/project_2009907/sketch_flow"

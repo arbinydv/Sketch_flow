@@ -3,9 +3,8 @@ training data and inference.
 
 Import from any notebook or script:
 
-    import sys
-    sys.path.insert(0, "/projappl/project_2009907/sketch_flow/08_scripts")
-    from sketchflow.pipeline import SketchFlowPipeline
+    from sketchflow.pipeline import SketchFlowPipeline     # after `pip install -e .` in the repository
+    pipe = SketchFlowPipeline(checkpoint="sketchflow_v2_final_ema.pt")
 
 Modules
     paths       standard project paths (projappl / scratch)

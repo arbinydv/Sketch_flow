@@ -17,9 +17,12 @@ dependencies = [
     "diffusers>=0.27",
     "transformers>=4.40",
     "tqdm",
+    "huggingface_hub",
+    "torchvision",
 ]
 
 [project.optional-dependencies]
+eval = ["scipy", "scikit-learn", "lpips", "torchmetrics"]
 dev = ["pytest", "jupyter", "ipykernel"]
 
 [tool.setuptools.packages.find]

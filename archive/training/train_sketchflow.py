@@ -11,8 +11,8 @@ Additions (documented): 1k-step linear warm-up, gradient clipping at 1.0.
 start point equals a reference channel, so the velocity is readable from the inputs and samples
 regress to the conditional mean (muted colour, blur).
 
-Inputs : /scratch/project_2009907/sketch_flow/data/wikiart_sketch/latents/{train,val}.pt, clip_text.pt
-Outputs: /scratch/project_2009907/sketch_flow/experiments/<run_name>/
+Inputs : $SKETCHFLOW_SCRATCH/data/wikiart_sketch/latents/{train,val}.pt, clip_text.pt
+Outputs: $SKETCHFLOW_SCRATCH/experiments/<run_name>/
          config.json, metrics.csv, checkpoints/last.pt (+ ema_<step>.pt), samples/step_<step>.png
 
 Resumable: re-running with the same --run-name continues from checkpoints/last.pt.
@@ -37,7 +37,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-SCRATCH_ROOT = Path("/scratch/project_2009907/sketch_flow")
+SCRATCH_ROOT = Path(os.environ.get("SKETCHFLOW_SCRATCH", "/scratch/project_2009907/sketch_flow"))
 LATENT_DIR = SCRATCH_ROOT / "data" / "wikiart_sketch" / "latents"
 EXPERIMENT_DIR = SCRATCH_ROOT / "experiments"
 VAE_ID = "stabilityai/sd-vae-ft-mse"

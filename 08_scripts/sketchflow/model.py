@@ -1,5 +1,6 @@
-"""Load a trained SketchFlow run and sample from it (model code lives in 04_training/train_sketchflow.py)."""
+"""Load a trained SketchFlow run and sample from it (model code lives in 04_training/train_stage1.py)."""
 import sys
+from pathlib import Path
 from typing import Dict, Optional, Tuple
 
 import torch
@@ -8,17 +9,26 @@ from .paths import EXPERIMENT_DIR, TRAINING_CODE_DIR
 
 if str(TRAINING_CODE_DIR) not in sys.path:
     sys.path.insert(0, str(TRAINING_CODE_DIR))
-from train_sketchflow import SketchFlowDiT, sample_euler  # noqa: E402  (single source of the model)
+from train_stage1 import SketchFlowDiT, sample_euler  # noqa: E402  (single source of the model)
 
 SKETCH_CHANNELS = {"basic+detail": ["basic", "detail"], "basic": ["basic"], "detail": ["detail"], "none": []}
 
 
 def load_run(run_name: str, device: torch.device, checkpoint: str = "ema_0100000.pt") -> Tuple[torch.nn.Module, Dict]:
-    """EMA weights of experiments/<run_name>/checkpoints/<checkpoint> (fallback: last.pt) + the run's settings."""
-    folder = EXPERIMENT_DIR / run_name / "checkpoints"
-    path = folder / checkpoint if (folder / checkpoint).exists() else folder / "last.pt"
+    """EMA weights + the run's settings, from a checkpoint file path or experiments/<run_name>/checkpoints/<checkpoint>.
+
+    The checkpoint must exist: a silent fallback to another file once made a 25k analysis use
+    the 100k model (27 Oct). ``info["checkpoint"]`` and ``info["step"]`` record what was loaded."""
+    direct = Path(checkpoint).expanduser()
+    folder = direct.parent if direct.is_file() else EXPERIMENT_DIR / run_name / "checkpoints"
+    path = direct if direct.is_file() else folder / checkpoint
+    if not path.exists():
+        available = sorted(p.name for p in folder.glob("*.pt")) if folder.exists() else []
+        raise FileNotFoundError(f"{path} does not exist. Available in {folder}: {available}")
     state = torch.load(path, map_location="cpu", weights_only=False)
     config = state["config"]
+    if "ema" not in state:
+        raise KeyError(f"{path} has no EMA weights (keys: {list(state)})")
     channels = SKETCH_CHANNELS[config.get("sketch_cond", "basic+detail")]
     model = SketchFlowDiT(sketch_channels=4 * len(channels), latent_size=64, patch=config["patch"],
                           dim=config["hidden"], depth=config["depth"], heads=config["heads"])

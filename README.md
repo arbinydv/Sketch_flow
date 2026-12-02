@@ -4,7 +4,23 @@
 
 Master's thesis, LUT University (supervisor: Prof. Zhi-Song Liu).
 
+![One Sargent portrait restyled by SketchFlow under five artist prompts](assets/teaser.jpg)
+
+*A portrait by John Singer Sargent, its line-art sketch, and the same sketch painted by SketchFlow with prompts naming Sargent, Vincent van Gogh, Claude Monet, Pablo Picasso and Rembrandt. The composition follows the sketch; colour, brushwork and texture follow the prompt.*
+
+## Sample results
+
+**Comparison with text-guided and image-guided methods.** Each row restyles a WikiArt painting of artist A as artist B. SketchFlow keeps the layout of the content painting and takes the palette and brushwork of the target artist.
+
+![Comparison of SketchFlow with seven style-transfer methods](assets/comparison.jpg)
+
+**Photographs.** The model is trained only on paintings, but the same pipeline works on MS-COCO photographs, for artists in the training set (blue) and for artist names it has never seen (orange).
+
+![SketchFlow on MS-COCO photographs](assets/photographs.jpg)
+
 ## How it works
+
+![SketchFlow architecture](assets/architecture.png)
 
 1. **Sketches.** AniLines extracts a *basic* and a *detail* line-art sketch from the content image.
 2. **Latent flow.** The image and both sketches are encoded with the frozen SD-VAE (`stabilityai/sd-vae-ft-mse`) into 4 × 64 × 64 latents. The flow starts at the detail-sketch latent plus Gaussian noise (σ = 1) and is integrated to the painting latent with Euler steps.
@@ -13,6 +29,15 @@ Master's thesis, LUT University (supervisor: Prof. Zhi-Song Liu).
    - *Stage 1* (50k steps): flow matching on WikiArt paintings and their own sketches.
    - *Stage 2* (3k steps): fine-tuning on style swaps (sketch of artist A + prompt of artist B) with four losses: CLIP directional, supervised contrastive with real paintings, VGG style statistics and instance-normalised VGG content.
 5. **Inference.** 25 Euler steps, guidance ω = 1, then the VAE decoder.
+
+<details>
+<summary><b>Velocity network and Stage 2 training (diagrams)</b></summary>
+
+![Velocity network](assets/velocity_network.png)
+
+![Stage 2 training](assets/training.jpg)
+
+</details>
 
 ## Results (WikiArt test split, 2,444 style swaps)
 
@@ -141,6 +166,7 @@ On a Slurm cluster, `04_training/run_stage1.sh` and `run_stage2.sh` submit the s
 07_experiments/         run scripts, baseline setup, thesis figures
 08_scripts/sketchflow/  package: paths, preprocessing, sketches, encoders, model, pipeline, metrics
 tools/                  checkpoint export
+assets/                 images used in this README
 archive/                earlier development code, not used by the final model
 tests/                  fast CPU tests
 ```

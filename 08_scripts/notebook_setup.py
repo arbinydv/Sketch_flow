@@ -6,10 +6,6 @@ Every notebook starts with::
     sys.path.insert(0, "/projappl/project_2009907/sketch_flow/08_scripts")
     from notebook_setup import setup_notebook
     setup_notebook()
-
-This makes the project modules importable, shows log messages, reloads
-edited ``.py`` files automatically, fixes the random seed and prints where
-the notebook is running.
 """
 
 from __future__ import annotations

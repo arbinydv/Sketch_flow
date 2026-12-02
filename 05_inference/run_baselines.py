@@ -2,7 +2,7 @@
 
 Usage (GPU node; see 06_evaluation/run_benchmark.sh and run_benchmark_clipstyler.sh):
     python 05_inference/run_baselines.py --method adain
-    python 05_inference/run_baselines.py --method clipstyler --styles 7      # one Slurm array task
+    python 05_inference/run_baselines.py --method clipstyler --styles 7      # one Slurm job
 """
 import argparse
 import importlib
@@ -21,6 +21,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from PIL import Image
 
+## Internal Directories
 PROJAPPL = Path(os.environ.get("SKETCHFLOW_PROJAPPL", "/projappl/project_2009907/sketch_flow"))
 SCRATCH = Path(os.environ.get("SKETCHFLOW_SCRATCH", "/scratch/project_2009907/sketch_flow"))
 REPOS = PROJAPPL / "07_experiments" / "ablation_studies" / "external_models"

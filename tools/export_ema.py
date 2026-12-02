@@ -1,10 +1,6 @@
 """Make a small inference-only copy of a training checkpoint (run on CSC, then download it).
 
-A training checkpoint holds model + EMA + optimizer state (~2 GB). Inference needs only the EMA weights and the
-run's config: this writes them in fp16 (~320 MB for DiT-B/2) next to the original, as <name>.light.pt.
-
-    python tools/export_ema.py main_b2_noise                 # experiments/main_b2_noise/checkpoints/ema_0100000.pt
-    python tools/export_ema.py abl_small --checkpoint last.pt
+A training checkpoint holds model + EMA + optimizer state (~2 GB)
 """
 import argparse
 import sys

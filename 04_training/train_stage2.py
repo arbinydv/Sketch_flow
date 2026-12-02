@@ -31,19 +31,6 @@ Every batch
   L = L_FM + ramp · Σ_k λ_k · L_k   (each term divided by its typical magnitude, measured over the first
                                      --norm-freeze steps after --swap-start, then fixed)
 
-Not used (lessons from D010, progress log 3 Nov 2026): no CLIP name/centroid cross-entropy, no anchor hinge, no
-output-to-output contrastive positives, no checkpoint selection with CLIP (snapshots every --keep-ema-every steps;
-choose with the deception rate and the image grids).
-
-Earlier fine-tuning recipes are kept in archive/training/.
-
-Inputs : experiments/<config-run>/config.json (architecture and data settings), data/wikiart_sketch/latents,
-         data/wikiart_sketch/cache (pixel and CLIP banks shared with evaluate_suite.py)
-Outputs: experiments/<run-name>/ config.json, metrics_train.csv, metrics_eval.csv, samples/step_*.png,
-         checkpoints/{last.pt, ema_<step>.pt, ema_final.pt}  (EMA files load with sketchflow.model.load_run)
-         (with --init checkpoint also experiments/<config-run>/checkpoints/<init-checkpoint>)
-Resumable: re-running with the same --run-name continues from checkpoints/last.pt.
-
 Usage: python 04_training/train_stage2.py --run-name <name> [options]; on Slurm: 04_training/run_stage2.sh.
 """
 

@@ -1,4 +1,4 @@
-"""Fast checks that need no data, no checkpoints and no downloads: `pytest -q` (runs on a laptop CPU)."""
+"""Fast model checks"""
 import sys
 from pathlib import Path
 

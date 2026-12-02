@@ -1,30 +1,10 @@
 """Paint the 50 × 50 SketchFlow benchmark with one comparison method (external baselines).
 
-The plan (50 content paintings, 50 artists with one fixed reference painting each) is written by
-06_evaluation/10_benchmark_50x50.ipynb. Every method gets the same content painting and the same style
-target, in the form the method expects:
-
-    method          content input          style input
-    AdaIN           source painting        reference painting of the target artist
-    WCT             source painting        reference painting of the target artist
-    ArtFlow-AdaIN   source painting        reference painting of the target artist
-    ArtFlow-WCT     source painting        reference painting of the target artist
-    TxST            source painting        artist name (TxST's own text input)
-    CLIPStyler      source painting        text "a painting by {artist}" (per-image optimisation)
-    DEADiff         Canny map of painting  reference painting of the target artist (SD 1.5 + ControlNet)
-
 All outputs are 512 × 512 PNG files:
     results/benchmark_50x50/outputs/<method>/<image_id>__s<jj>.png        (jj = style index 00–49)
 Per-image GPU time of the stylisation call (CUDA-synchronised, without file I/O, first image of the
 process excluded as warm-up):
     results/benchmark_50x50/timing/<method>__part<first style>-<last style>.json
-
-Usage (GPU node; see 06_evaluation/run_benchmark.sh and run_benchmark_clipstyler.sh):
-    python 05_inference/run_benchmark_baselines.py --method adain
-    python 05_inference/run_benchmark_baselines.py --method clipstyler --styles 7      # one Slurm array task
-    own-artist set of another plan (each content row carries its style_index), written outside the benchmark:
-    python 05_inference/run_benchmark_baselines.py --method txst --plan-dir <dir> --out-root <dir> --own-style-only
-The script is resumable: existing images are skipped.
 """
 import argparse
 import importlib

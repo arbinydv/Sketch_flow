@@ -1,18 +1,7 @@
 """Paint the SketchFlow test plan with the published TxST model (external baseline).
 
 TxST (Liu et al., "Name Your Style", arXiv 2202.13562; code github.com/Holmes-Alan/TxST) is an
-image-to-image, text-guided style transfer network. For every planned content image it is given
-the ORIGINAL PAINTING the SketchFlow sketch was extracted from (TxST takes an image, not a sketch)
-and the 10 artist names as style text ("albrecht durer", ... as in TxST's own artist list). The
-outputs use the folder layout of 06_evaluation/09_compare_e2_t1.ipynb, so the notebook can judge
-TxST with exactly the same rule as E2 and T1.
-
-Inputs : results/prompt_following/plans/<split>_<n>_sketches.csv and <split>_artists.csv
-         (written by notebook 09), TxST code + weights (08_scripts/setup_txst.sh)
-Outputs: results/prompt_following/outputs/txst_<checkpoint>_g1_<split>/<image_id>__prompt<k>.png
-
-Usage (GPU; see 06_evaluation/run_compare_txst.sh):
-    python 05_inference/run_txst_baseline.py --split test --sketches-per-artist 10
+image-to-image, text-guided style transfer network.
 """
 import argparse
 import os

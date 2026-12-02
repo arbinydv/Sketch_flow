@@ -54,7 +54,7 @@ Master's thesis, LUT University (supervisor: Prof. Zhi-Song Liu).
 
 The definitions of the metrics, the ablations and all figures are in the thesis.
 
-## Installation
+## Installation [ NEED UPDATE]
 
 Python 3.10 or newer.
 
@@ -70,7 +70,7 @@ For the evaluation notebooks, install `pip install -e ".[eval]"`; for developmen
 
 The SD-VAE and CLIP models are downloaded automatically from Hugging Face on first use. Inference runs on an NVIDIA GPU, Apple Silicon (MPS) or CPU; the CPU is slower but works for a few images.
 
-## Pretrained weights
+## Pretrained weights 
 
 Download [`weights.zip`](https://drive.google.com/file/d/1l5qfV2Wp9R2IRAX5NASOuohtZ_9BDRRY/view?usp=sharing) (1.2 GB) from Google Drive and unzip it anywhere. It contains:
 
@@ -105,17 +105,21 @@ python 08_scripts/sketchflow/pipeline.py --checkpoint path/to/sketchflow_v2_fina
     --out result.png
 ```
 
-Options: `--nfe` sets the number of Euler steps (default 25; 5–10 give almost the same quality and are faster), `--gamma` sets the guidance scale (default 1), and `--seed` fixes the noise, so the same seed gives the same composition for every prompt.
+Options: `--nfe` sets the number of Euler steps (default 25;), `--gamma` sets the guidance scale (default 1), and `--seed` fixes the noise, so the same seed gives the same composition for every prompt.
 
-**Prompts.** Use the form *"a painting by {artist}, {movement}"*. The model was trained on 47 artists from 10 movements (Abstract Expressionism, Art Nouveau, Baroque, Cubism, Impressionism, Northern Renaissance, Post-Impressionism, Realism, Romanticism, Symbolism). Other artist names are accepted, but give much weaker styles.
+**Prompts.** Use the form *"a painting by {artist}, {movement}"*. The model was trained on 50 artists from 10 movements (Abstract Expressionism, Art Nouveau, Baroque, Cubism, Impressionism, Northern Renaissance, Post-Impressionism, Realism, Romanticism, Symbolism). Other artist names are accepted, but give much weaker results.
 
-## Retraining
+[//]: # (## Retraining)
 
-Training needs a GPU with about 40 GB of memory for Stage 1 and 85 GB for Stage 2. Set one folder for data, checkpoints and results:
+[//]: # ()
+[//]: # (Training needs a GPU with about 40 GB of memory for Stage 1 and 85 GB for Stage 2. Set one folder for data, checkpoints and results:)
 
-```bash
-export SKETCHFLOW_SCRATCH=/path/to/workdir     # default without it: <repo>/local_scratch
-```
+[//]: # ()
+[//]: # (```bash)
+
+[//]: # (export SKETCHFLOW_SCRATCH=/path/to/workdir     # default without it: <repo>/local_scratch)
+
+[//]: # (```)
 
 **1. Data.** The datasets are not included in this repository. Download WikiArt, then run the notebooks in this order:
 
@@ -174,7 +178,3 @@ tests/                  fast CPU tests
 ## Acknowledgements
 
 SketchFlow builds on [AniLines](https://github.com/zhenglinpan/AniLines-Anime-Lineart-Extractor) for line-art extraction, the [Stable Diffusion VAE](https://huggingface.co/stabilityai/sd-vae-ft-mse), [CLIP](https://github.com/openai/CLIP), and the DiT architecture of Peebles and Xie.
-
-## Archive
-
-`archive/` holds code from earlier stages of the work that the final model does not use (see `archive/README.md`).

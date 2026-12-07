@@ -2,7 +2,7 @@
 
 **Artistic style transfer with latent flow matching from sketches.** SketchFlow turns the line-art sketch of any image into a painting in the style of an artist named in a text prompt, e.g. *"a painting by Claude Monet, Impressionism"*. The sketch fixes the composition, the prompt fixes the style.
 
-Master's thesis, LUT University (supervisor: Prof. Zhi-Song Liu).
+Master's thesis, LUT University (supervisor: Prof. Zhisong Liu).
 
 ![One Sargent portrait restyled by SketchFlow under five artist prompts](assets/teaser.jpg)
 
